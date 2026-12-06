@@ -1,8 +1,8 @@
 class CommandFinder < Formula
   desc "Zsh fzf picker for your own aliases, functions and documented commands"
   homepage "https://github.com/iskerwin/command-finder"
-  url "https://github.com/iskerwin/command-finder/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "340a0929c794935173566d24ac8f042f0a767f211e99a1a69fb6d6fc461ed30b"
+  url "https://github.com/iskerwin/command-finder/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "2611d9191534a23496612c42b6aae9de505d4effc999a631bb024343a0f55ef8"
   license "MIT"
 
   depends_on "fzf"
