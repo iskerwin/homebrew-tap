@@ -1,8 +1,8 @@
 class CommandFinder < Formula
   desc "Zsh fzf picker for your own aliases, functions and documented commands"
   homepage "https://github.com/iskerwin/command-finder"
-  url "https://github.com/iskerwin/command-finder/archive/refs/tags/v0.6.1.tar.gz"
-  sha256 "c8cc5124a71ae0004819e9612db15bf9022285184984a5f4c89826a4a1b2e009"
+  url "https://github.com/iskerwin/command-finder/archive/refs/tags/v0.7.0.tar.gz"
+  sha256 "9b835f7d1e76f71b9dfd9c9b452eb66a039bbd9b0925b6485649b97276d1fbdd"
   license "MIT"
 
   depends_on "fzf"
@@ -17,6 +17,7 @@ class CommandFinder < Formula
       To activate command-finder, add to your ~/.zshrc:
         source #{opt_pkgshare}/command-finder.plugin.zsh
       For the full look shared with other tools, also install iskerwin/tap/zsh-ui.
+      Entries from other programs (CF_SOURCES, JSON Lines) need jq.
       Run cf-doctor to check the setup.
     EOS
   end
