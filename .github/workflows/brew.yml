@@ -15,6 +15,7 @@ jobs:
           taps="$(brew --repository)/Library/Taps/iskerwin"
           mkdir -p "$taps"
           ln -s "$GITHUB_WORKSPACE" "$taps/homebrew-tap"
+          brew trust iskerwin/tap
       - run: brew audit --strict --online --tap=iskerwin/tap
       - name: Install and test each formula
         run: |
