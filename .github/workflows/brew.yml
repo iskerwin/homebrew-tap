@@ -1,0 +1,25 @@
+# Every push: brew audit on the whole tap, then install each formula from this checkout and run its test.
+name: brew
+on: [push, pull_request]
+jobs:
+  formulae:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tap this checkout as iskerwin/tap
+        run: |
+          taps="$(brew --repository)/Library/Taps/iskerwin"
+          mkdir -p "$taps"
+          ln -s "$GITHUB_WORKSPACE" "$taps/homebrew-tap"
+      - run: brew audit --strict --online --tap=iskerwin/tap
+      - name: Install and test each formula
+        run: |
+          for f in Formula/*.rb; do
+            name="iskerwin/tap/$(basename "$f" .rb)"
+            brew install --build-from-source "$name"
+            brew test "$name"
+          done
